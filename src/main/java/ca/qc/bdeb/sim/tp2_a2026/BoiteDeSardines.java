@@ -29,6 +29,14 @@ public class BoiteDeSardines extends ObjetProjectile{
 
         // gerstion out of frame
 
+        if (y<0){
+            y=0;
+            vy = Math.abs(vy);
+        }
+        if(y+hauteur>Jeu.Hauteur){
+            y=Jeu.Hauteur-hauteur;
+            vy = -Math.abs(vy);
+        }
 
 
 
