@@ -155,7 +155,19 @@ private void miseAJour(double dt) {
         tirer();
         tempsTir =0.5;
     }
-
+for (Poisson p : poissons) p.rafraichir(dt,Hauteur);
+for (ObjetProjectile op : projectiles) op.rafraichir(dt, this);
+    for (int i = poissons.size() - 1; i >= 0; i--) {
+        Poisson p = poissons.get(i);
+//faut completer gontrand mais classe
+        if (p.getX() + 150 < camera.getX()) {
+            poissons.remove(i);
+       // } else if (p.boiteCollision().intersects(gontrand.boiteCollision())) {
+            if (gontrand.frappePoisson()) {
+                poissons.remove(i);
+            }
+        }
+    }
     // je vais terminer  cette methode tqt mais fait champ elec si tu px et debug si tu px sinon on fait debug a la fin
 }
 private void creerGroupe(){

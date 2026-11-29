@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -19,7 +20,7 @@ public class HelloApplication extends Application {
     private Scene acceuil;
 public static final int Largeur = 900;
 public static final int hauteur = 520;
-
+private  Jeu jeu;
 private Scene infos;
 private Scene sceneJeu;
 
@@ -48,9 +49,7 @@ stage.show();
         logo.setFitWidth(400);
         logo.setFitHeight(245);
         Button jouer = new Button("Jouer");
-        // a modifier quand prog terminer
-        jouer.setOnAction(e ->System.out.println("demarrere jeu"));
-        //
+       jouer.setOnAction(e->commencerJeu());
         Button boutonInfos = new Button("info");
         boutonInfos.setOnAction(e -> stage.setScene(infos));
 racine.getChildren().addAll(logo,titre,jouer,boutonInfos);
@@ -78,7 +77,19 @@ acceuil = new Scene(racine,Largeur, hauteur);
         infos.setOnKeyPressed(e -> {
             if (e.getCode().toString().equals("Escape")) stage.setScene(acceuil);});
     }
+private void commencerJeu(){
+        jeu = new Jeu(() -> stage.setScene(acceuil));
+    Canvas canvas = new Canvas(Largeur,hauteur);
+    jeu.setCanvas(canvas);
+    VBox racine = new VBox(canvas);
+    sceneJeu = new Scene(racine,Largeur, hauteur);
+sceneJeu.setOnKeyPressed(e->jeu.letGoTouche(e.getCode()));
 
+
+stage.setScene(sceneJeu);
+canvas.requestFocus();
+
+}
 
 
     }
