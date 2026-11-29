@@ -84,7 +84,10 @@ private void commencerJeu(){
     jeu.setCanvas(canvas);
     VBox racine = new VBox(canvas);
     sceneJeu = new Scene(racine,Largeur, hauteur);
-sceneJeu.setOnKeyPressed(e->jeu.letGoTouche(e.getCode()));
+    sceneJeu.setOnKeyPressed(e -> jeu.touchePressee(e.getCode()));
+
+    sceneJeu.setOnKeyReleased(e -> jeu.letGoTouche(e.getCode()));
+
 stage.setScene(sceneJeu);
 canvas.requestFocus();
     jeu.commencer();

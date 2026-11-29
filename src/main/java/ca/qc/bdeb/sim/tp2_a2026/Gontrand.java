@@ -16,7 +16,7 @@ public class Gontrand extends Entite {
     private int vie = 4;
 
     public Gontrand() {
-        super(0, 215, 102, 90, "gontrand,png");
+        super(0, 215, 102, 90, "gontrand.png");
     }
 
     public void appliquerTouches(boolean gauche, boolean droite, boolean haut, boolean bas, double dt) {
@@ -95,11 +95,11 @@ public class Gontrand extends Entite {
             }
             Image image;
             if (invulnerable > 0) {
-                image = ImageJeu.chargement("gontrand-outch.png");
+                image = Images.charger("gontrand-outch.png");
             } else if (avance) {
-                image = ImageJeu.chargement("gontrand-avant.png");
+                image = Images.charger("gontrand-avant.png");
             } else {
-                image = ImageJeu.chargement("gontrand.png");
+                image = Images.charger("gontrand.png");
             }
             if (image != null) {
                 gc.drawImage(image, x - xcamera, y, largeur, hauteur);

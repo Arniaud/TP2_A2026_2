@@ -19,7 +19,7 @@ public abstract class Entite {
         this.y=y;
         this.largeur=largeur;
         this.hauteur=hauteur;
-        this.image = ImageJeu.chargement(cheminFichier);
+        this.image = Images.charger(cheminFichier);
     }
 
 
@@ -33,6 +33,7 @@ public abstract class Entite {
 
 
     public void redessiner(GraphicsContext context, double xCamera){
+
         if (image != null){
             context.drawImage(image, x-xCamera, y, largeur, hauteur);
         } else {

@@ -24,7 +24,6 @@ private final Set<KeyCode> touches = new HashSet<>();
 private  Baril baril;
 private final Runnable retourAcceuil;
 private Canvas canvas;
-private GraphicsContext graph;
 private int niveau =1;
 private String typeProjectile = "Etoile";
 private  Gontrand gontrand;
@@ -52,10 +51,10 @@ private GraphicsContext gc;
    public Jeu(Runnable retourAcceuil) {
        this.retourAcceuil = retourAcceuil;
    }
-   public void setCanvas (Canvas canvas){
-       this.canvas = canvas;
-       this.graph = canvas.getGraphicsContext2D();
-   }
+    public void setCanvas(Canvas canvas) {
+        this.canvas = canvas;
+        this.gc = canvas.getGraphicsContext2D();
+    }
    public void commencer(){
        nouveauNiveau(true);
        timer = new AnimationTimer() {
@@ -93,7 +92,14 @@ private GraphicsContext gc;
      fond = Color.hsb(190+hasard.nextDouble()*80, .84, 1.0);
  }
 
- private void touchePressee(KeyCode code) {
+
+
+
+
+
+
+
+ public void touchePressee(KeyCode code) {
      if (code == KeyCode.ESCAPE) {
          arreter();
          retourAcceuil.run();
