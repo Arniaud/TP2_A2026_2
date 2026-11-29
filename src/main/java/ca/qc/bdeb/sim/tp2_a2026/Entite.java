@@ -1,6 +1,5 @@
 package ca.qc.bdeb.sim.tp2_a2026;
 
-import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -9,7 +8,7 @@ import javafx.scene.paint.Color;
 public abstract class Entite {
 
     protected double x, y, largeur, hauteur;
-    protected Image imageActuelle;
+    protected Image image;
 
 
     // ajouter le chemin fichier quand on va s'en occuper
@@ -19,14 +18,14 @@ public abstract class Entite {
         this.y=y;
         this.largeur=largeur;
         this.hauteur=hauteur;
-        this.imageActuelle = ImageJeu.chargement(cheminFichier);
+        this.image = ImageJeu.chargement(cheminFichier);
     }
 
 
     //ajouter une methoxe pour redessiner et pour les collisions
     public void redessiner(GraphicsContext context, double xCamera){
-        if (imageActuelle != null){
-            context.drawImage(imageActuelle, x-xCamera, y, largeur, hauteur);
+        if (image != null){
+            context.drawImage(image, x-xCamera, y, largeur, hauteur);
         } else {
           context.setFill(Color.MAGENTA);
           context.fillRect(x-xCamera, y, largeur, hauteur);

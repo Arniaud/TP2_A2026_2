@@ -1,6 +1,8 @@
 package ca.qc.bdeb.sim.tp2_a2026;
 
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 
 public class Baril extends Entite {
     private boolean utiliseBaril = false;
@@ -19,5 +21,17 @@ public class Baril extends Entite {
     public boolean BarilestUiliser(){
         return utiliseBaril;
     }
+
+    @Override
+    public void redessiner(GraphicsContext context, double xCamera) {
+        if (image !=null){
+            context.drawImage(image, x-xCamera, y, largeur, hauteur);
+        } else{
+            context.setFill(Color.BLUE);
+            context.fillRect(x-xCamera, y, largeur, hauteur);
+        }
+    }
+
+
     //a completer
 }
