@@ -161,11 +161,15 @@ private void miseAJour(double dt) {
         return;
     }
     tempsNiveau += dt;
-    if (debutNiveauTemps > 0) tempsNiveau -= dt;
-    else {
+
+    if (debutNiveauTemps > 0) {
+        debutNiveauTemps -= dt;
+    } else {
         tempsPoissons += dt;
-        double intervalle = 0.75 + 1 / niveau;
-        if (tempsPoissons >= intervalle){
+
+        double intervalle = 0.75 + 1.0 / niveau;
+
+        if (tempsPoissons >= intervalle) {
             tempsPoissons -= intervalle;
             creerGroupe();
         }

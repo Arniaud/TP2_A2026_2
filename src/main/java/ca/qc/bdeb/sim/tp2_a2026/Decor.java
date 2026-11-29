@@ -11,7 +11,7 @@ public class Decor {
     public Decor() {
         Random random = new Random();
         double x = 0;
-        while (x < Jeu.Largeur + 100) {
+        while (x < Jeu.LargeurNiveau + 100) {
             String nomDecor = "decor" + (1 + random.nextInt(6)) + ".png";
             chose.add(new EntiteDecor(x, Jeu.Hauteur - 109, nomDecor));
             x += 130 + random.nextInt(51);

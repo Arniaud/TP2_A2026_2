@@ -12,12 +12,12 @@ public class Poisson extends Entite{
     private double vy;
     private double ax = -100;
 
-    private final Random R = new Random();
+    private static final Random R = new Random();
 
 
     public Poisson(double x, double y, int niveau){
         // code pour choisir au hasard un des 5 fichiers de poissons
-        super(x,y,120, 80, "poisson1");
+        super(x,y,120, 80, "poisson" + (1 + R.nextInt(5)) + ".png");
         hauteur = 50+ R.nextDouble()*70;
         largeur = 120/104*hauteur;
         vx = -(100*Math.pow(niveau, 0.5)+ 100);
