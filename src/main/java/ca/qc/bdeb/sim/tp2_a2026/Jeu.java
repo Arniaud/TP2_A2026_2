@@ -96,10 +96,55 @@ private GraphicsContext gc;
 
 
 
+    public void touchePressee(KeyCode code) {
+        if (code == KeyCode.ESCAPE) {
+            arreter();
+            retourAcceuil.run();
+            return;
+        }
+
+        if (code == KeyCode.P) {
+            if (!touches.contains(KeyCode.P)) {
+                pause = !pause;
+            }
+        }
+
+        if (code == KeyCode.D) {
+            debugProg = !debugProg;
+        }
+
+        if (code == KeyCode.F) {
+            debugChamp = !debugChamp;
+        }
+
+        if (code == KeyCode.Q) {
+            typeProjectile = "Etoile";
+        }
+
+        if (code == KeyCode.W) {
+            typeProjectile = "Hippo";
+        }
+
+        if (code == KeyCode.E) {
+            typeProjectile = "Sardine";
+        }
+
+        if (code == KeyCode.R) {
+            gontrand.redonnerVie();
+        }
+
+        if (code == KeyCode.T) {
+            niveau++;
+            nouveauNiveau(false);
+        }
+
+        touches.add(code);
+    }
 
 
 
- public void touchePressee(KeyCode code) {
+
+ /*public void touchePressee(KeyCode code) {
      if (code == KeyCode.ESCAPE) {
          arreter();
          retourAcceuil.run();
@@ -125,13 +170,7 @@ private GraphicsContext gc;
              typeProjectile = "Sardine";
          }
          if (code == KeyCode.R) {
-
-
-
-
-
-
-
+             gontrand.redonnerVie();
              // g besoin de la classe gontrand completer svp
          }
          if (code == KeyCode.T) {
@@ -142,6 +181,11 @@ private GraphicsContext gc;
      }
      touches.add(code);
  }
+
+*/
+
+
+
 public void letGoTouche (KeyCode code) {
        touches.remove(code);
 }
