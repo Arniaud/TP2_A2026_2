@@ -34,6 +34,14 @@ public class Poisson extends Entite{
         x = x+ vx*dt;
         y = y+ vy*dt;
 
+        if(y<0){
+            y=0;
+            vy = Math.abs(vy);
+        }
+        if(y+hauteur> hauteurFrame){
+            y= 0;
+        }
+
         // conditions pour si le poisson quitte la frame
     }
 

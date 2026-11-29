@@ -30,7 +30,7 @@ public class BoiteDeSardines extends ObjetProjectile{
         // gerstion out of frame
 
 
-        
+
 
 
 

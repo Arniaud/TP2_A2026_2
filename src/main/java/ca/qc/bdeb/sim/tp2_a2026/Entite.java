@@ -1,5 +1,6 @@
 package ca.qc.bdeb.sim.tp2_a2026;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -23,6 +24,14 @@ public abstract class Entite {
 
 
     //ajouter une methoxe pour redessiner et pour les collisions
+
+
+    public Rectangle2D boiteGestionCollision(){
+        return new Rectangle2D(x,y, largeur, hauteur);
+    }
+
+
+
     public void redessiner(GraphicsContext context, double xCamera){
         if (image != null){
             context.drawImage(image, x-xCamera, y, largeur, hauteur);
