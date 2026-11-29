@@ -168,12 +168,11 @@ private void miseAJour(double dt) {
     boolean haut = touches.contains(KeyCode.UP), bas = touches.contains(KeyCode.DOWN);
 
 
+        gontrand.appliquerTouches(gauche, droite, haut, bas, dt);
+        gontrand.update(dt, LargeurNiveau, Hauteur, camera.getX());
+        camera.mettreAjour(gontrand.getX(), Largeur, LargeurNiveau);
 
-
-
-
-
-    /* appliquer a gontrand...... */
+        
     baril.update(tempsNiveau,Hauteur);
     if(tempsTir >0 ){
         tempsTir =- dt;
