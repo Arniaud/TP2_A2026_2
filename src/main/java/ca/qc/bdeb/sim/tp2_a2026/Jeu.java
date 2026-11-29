@@ -180,6 +180,13 @@ private void miseAJour(double dt) {
 
         gontrand.appliquerTouches(gauche, droite, haut, bas, dt);
         gontrand.update(dt, LargeurNiveau, Hauteur, camera.getX());
+
+    if (gontrand.getX() + gontrand.largeur >= LargeurNiveau) {
+        niveau = niveau+1;
+        nouveauNiveau(false);
+        return;
+    }
+
         camera.mettreAjour(gontrand.getX(), Largeur, LargeurNiveau);
 
 
@@ -204,6 +211,14 @@ for (ObjetProjectile op : projectiles) op.rafraichir(dt, this);
             }
         }
     }
+
+
+    if (gontrand.getVie() <= 0) {
+        fin = true;
+        tempsfin = 0;
+        return;
+    }
+
     // je vais terminer  cette methode tqt mais fait champ elec si tu px et debug si tu px sinon on fait debug a la fin
 }
 
