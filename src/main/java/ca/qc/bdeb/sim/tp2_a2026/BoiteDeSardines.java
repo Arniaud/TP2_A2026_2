@@ -20,10 +20,17 @@ public class BoiteDeSardines extends ObjetProjectile{
         vx = vx + acceleration.getX();
         vy = vy + acceleration.getY();
 
+        Point2D vitesse = new Point2D(vx,vy);
+        if (Math.sqrt(vx * vx + vy * vy) > 400)
+            vitesse = vitesse.normalize().multiply(400);
+        vx = vitesse.getX();
+        vy = vitesse.getY();
+        deplacer(dt);
+
+        // gerstion out of frame
+
+
         
-
-
-        // gestion fleches et attraction a faire
 
 
 
