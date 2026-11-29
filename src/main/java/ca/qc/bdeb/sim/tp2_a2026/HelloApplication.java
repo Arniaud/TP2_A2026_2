@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.VBox;
@@ -84,11 +85,20 @@ private void commencerJeu(){
     VBox racine = new VBox(canvas);
     sceneJeu = new Scene(racine,Largeur, hauteur);
 sceneJeu.setOnKeyPressed(e->jeu.letGoTouche(e.getCode()));
-
-
 stage.setScene(sceneJeu);
 canvas.requestFocus();
-
+    jeu.commencer();
+}
+private ImageView imageView (String chemin, double largeur, double hauteur){
+        try{
+            ImageView v = new ImageView(new Image(getClass().getResourceAsStream(chemin)));
+            v.setPreserveRatio(true);
+            v.setFitWidth(largeur);
+            v.setFitHeight(hauteur);
+            return v;
+        }catch (Exception ex){
+            return new ImageView();
+        }
 }
 
 

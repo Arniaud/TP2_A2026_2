@@ -1,10 +1,13 @@
 package ca.qc.bdeb.sim.tp2_a2026;
 
 import javafx.animation.AnimationTimer;
+import javafx.geometry.Point2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -13,6 +16,7 @@ import java.util.Set;
 
 public class Jeu {
 public static final int Largeur = 900;
+    public static final double LargeurNiveau= Largeur*8;
 public static final int Hauteur = 520;
 private AnimationTimer timer;
 private long dernierTemps;
@@ -42,12 +46,35 @@ private double tempsfin;
 private double tempsNiveau;
 private double tempsPoissons;
 private double tempsTir;
+private boolean debug;
+private GraphicsContext gc;
+
    public Jeu(Runnable retourAcceuil) {
        this.retourAcceuil = retourAcceuil;
    }
    public void setCanvas (Canvas canvas){
        this.canvas = canvas;
        this.graph = canvas.getGraphicsContext2D();
+   }
+   public void commencer(){
+       nouveauNiveau(true);
+       timer = new AnimationTimer() {
+           @Override
+           public void handle(long l) {
+               if (dernierTemps ==0) dernierTemps = l;
+               double dt = (l - dernierTemps) / 1000000000.0;
+
+               if (dt > 0.05) {
+                   dt = 0.05;
+               }
+
+               dernierTemps = l;
+               miseAJour(dt);
+               dessiner();
+
+           }
+       };
+       timer.start();
    }
  private void nouveauNiveau(boolean nouvellePartie) {
      if (nouvellePartie) {
@@ -185,8 +212,93 @@ private void tirer(){
            default -> projectiles.add(new EtoileMer(x, y));
        }
        }
+       private void dessiner(){
+      gc.setFill(fond);
+      gc.fillRect(0,0,Largeur,Hauteur);
+       baril.redessiner(gc,camera.getX());
+       decor.Dessin(gc,camera.getX());
+       for(Poisson p : poissons){
+           p.redessiner(gc,camera.getX());
+       }
+       for(ObjetProjectile op : projectiles ){
+           op.redessiner(gc,camera.getX());
+       }
+       gontrand.redessiner(gc,camera.getX());
+       interfaceDessin();
+       if (debugChamp){
+           champDessin();
+       }
+       if (debug){
+           dessinerDebug();
+       }
+       if (debutNiveauTemps>0){
+           gc.setFill(Color.WHITE);
+           gc.setFont(Font.font("Arial", FontWeight.BOLD,38));
+           gc.fillText("Niveau"+niveau,Largeur/2-115,Hauteur/2);
+       }
+       if(pause){
+           gc.setFill(Color.rgb(0,0,0,.55)); gc.fillRect(0,0,Largeur,Hauteur);
+           gc.setFill(Color.WHITE); gc.setFont(Font.font("Arial",FontWeight.BOLD,54));
+           gc.fillText("PAUSE", Largeur/2.0-90, Hauteur/2.0);
+       }
+           if(fin) {
+               gc.setFill(Color.rgb(0,0,0,.35)); gc.fillRect(0,0,Largeur,Hauteur);
+               gc.setFill(Color.DARKRED); gc.setFont(Font.font("Arial",FontWeight.BOLD,48));
+               gc.fillText("FIN DE PARTIE", Largeur/2.0-175, Hauteur/2.0);
+           }
+       }
 
-
+       public Point2D champElec(Point2D position) {
+           Point2D total = Point2D.ZERO;
+           for (Poisson p : poissons) {
+               Point2D delta = position.subtract(p.xcentre(), p.ycentre());
+               double distance = Math.max(1, delta.magnitude());
+               Point2D direction = delta.normalize();
+               direction = direction.multiply(-1);
+               double k = 8990000000.0;
+               double charge = 900;
+               double module = k * charge / (distance * distance);
+               Point2D champ = direction.multiply(module);
+               total = total.add(champ);
+           }
+           return total;
+       }
+private void interfaceDessin(){
+       gc.setStroke(Color.WHITE);
+       gc.setLineWidth(2);
+       gc.strokeRect(20,20,150,18);
+       gc.setFill(Color.WHITE);
+       gc.fillRect(20,20,150*gontrand.getVie()/4,18);
+       gc.setFill(Color.WHITE);
+       gc.setFont(Font.font(14));
+       gc.fillText("Projectile : "+typeProjectile,20,58);
+}
+private  void champDessin(){
+       gc.setStroke(Color.YELLOW);
+       for(double x=camera.getX(); x<camera.getX()+Largeur;x+=50){
+           for(double y=0;y<Hauteur;y+=50){
+Point2D monde = new Point2D(x,y);
+Point2D ecran = new Point2D(x-camera.getX(),y);
+Point2D champ=champElec(monde);
+UtilitairesDessins.dessinerVecteurForce(ecran,champ,gc);
+           }
+       }
+       for(ObjetProjectile op : projectiles){
+           if (op instanceof BoiteDeSardines){
+Point2D a = champElec(new Point2D(op.xcentre(),op.ycentre())).multiply(900);
+UtilitairesDessins.dessinerVecteurForce(new Point2D(op.xcentre()-camera.getX(),op.ycentre()),a,gc);
+           }
+       }
+}
+    private void dessinerDebug() {
+        gc.setStroke(Color.YELLOW); gc.setLineWidth(1);
+        gc.strokeLine(Largeur*.2,0,Largeur*.2,Hauteur);
+        for(Poisson p:poissons) gc.strokeRect(p.getX()-camera.getX(),p.getY(),p.largeur,p.hauteur);
+        for(ObjetProjectile op:projectiles) gc.strokeRect(op.getX()-camera.getX(),op.getY(),op.largeur,op.hauteur);
+        gc.strokeRect(gontrand.getX()-camera.getX(),gontrand.getY(),gontrand.largeur,gontrand.hauteur);
+        gc.setFill(Color.YELLOW); gc.fillText("Poissons: "+poissons.size()+" | Projectiles: "+projectiles.size(),20,82);
+        gc.fillText(String.format("Progression: %.1f%%",100*gontrand.getX()/LargeurNiveau),20,100);
+    }
 // aussi on a tellemtn de warning faudrait regarder ca mais le code fonction ;)
 }
 
