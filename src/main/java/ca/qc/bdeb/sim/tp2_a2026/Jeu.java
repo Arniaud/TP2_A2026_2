@@ -236,14 +236,39 @@ private void miseAJour(double dt) {
 
     baril.update(tempsNiveau,Hauteur);
     if(tempsTir >0 ){
-        tempsTir =- dt;
+        tempsTir -= dt;
     }
     if (touches.contains(KeyCode.SPACE)&& tempsTir<= 0 && debutNiveauTemps <= 0){
         tirer();
         tempsTir =0.5;
     }
 for (Poisson p : poissons) p.rafraichir(dt,Hauteur);
-for (ObjetProjectile op : projectiles) op.rafraichir(dt, this);
+for (ObjetProjectile op : projectiles) {
+    op.rafraichir(dt, this);
+}
+
+
+    for (int i = projectiles.size() - 1; i >= 0; i--) {
+        ObjetProjectile op = projectiles.get(i);
+
+        for (int j = poissons.size() - 1; j >= 0; j--) {
+            Poisson p = poissons.get(j);
+
+            if (op.boiteGestionCollision().intersects(p.boiteGestionCollision())) {
+                poissons.remove(j);
+
+
+                if (!(op instanceof BoiteDeSardines)) {
+                    projectiles.remove(i);
+                }
+
+                break;
+            }
+        }
+    }
+
+
+
     for (int i = poissons.size() - 1; i >= 0; i--) {
         Poisson p = poissons.get(i);
 //faut completer gontrand mais classe
@@ -280,7 +305,7 @@ private void creerGroupe(){
 private void tirer(){
        double x = gontrand.xcentre(), y =gontrand.ycentre();
        switch(typeProjectile) {
-           case "Hipo" -> TrioHippo.ajouter(projectiles, x, y);
+           case "Hippo" -> TrioHippo.ajouter(projectiles, x, y);
            case "Sardine" -> projectiles.add(new BoiteDeSardines(x, y));
            default -> projectiles.add(new EtoileMer(x, y));
        }

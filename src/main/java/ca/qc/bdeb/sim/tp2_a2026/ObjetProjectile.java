@@ -1,6 +1,8 @@
 package ca.qc.bdeb.sim.tp2_a2026;
 
 
+import javafx.geometry.Rectangle2D;
+
 public abstract class ObjetProjectile extends Entite {
 
 
@@ -22,6 +24,11 @@ public abstract class ObjetProjectile extends Entite {
         y = y + vy*dt;
     }
 
+
+    @Override
+    public Rectangle2D boiteGestionCollision() {
+        return new Rectangle2D(x- 8, y - 8, largeur +16, hauteur + 16);
+    }
 
     public boolean dansFrame (){
         boolean visibilite;
