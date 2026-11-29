@@ -197,20 +197,6 @@ for (ObjetProjectile op : projectiles) op.rafraichir(dt, this);
     // je vais terminer  cette methode tqt mais fait champ elec si tu px et debug si tu px sinon on fait debug a la fin
 }
 
-public Point2D champsElectrique(Point2D position){
-       Point2D total = Point2D.ZERO;
-
-       for(Poisson poisson: poissons){
-           Point2D delta = position.subtract(poisson.xcentre(),poisson.ycentre());
-           double distance = Math.max(1,delta.magnitude());
-
-           Point2D directionFleche = delta.normalize().multiply(-1);
-           double module = 8.99e9*900/(distance*distance);
-           total = total.add(directionFleche.multiply(module));
-       }
-
-       return total;
-}
 
 
 
